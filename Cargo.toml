@@ -1,0 +1,27 @@
+[package]
+name = "github_stars_introduction"
+version = "0.1.0"
+edition = "2021"
+description = "GitHubのスター順でリポジトリを収集し、Marpスライドを生成するCLIツール"
+
+[dependencies]
+# GitHub APIクライアント: GitHub REST APIを簡単に扱えるライブラリ
+octocrab = "0.41"
+
+# 非同期ランタイム: Rustで非同期処理を実行するためのランタイム
+# octocrabは内部でtokioを使用するため必須
+tokio = { version = "1", features = ["full"] }
+
+# CLIパーサー: コマンドライン引数を簡単にパースできるライブラリ
+# derive機能で構造体からCLIを自動生成できる
+clap = { version = "4", features = ["derive", "env"] }
+
+# シリアライズ/デシリアライズ: JSONなどのデータ形式との変換用
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# エラーハンドリング: Rustのエラー処理を簡潔に書けるようにする
+anyhow = "1"
+
+# 日時処理: 日付・時刻を扱うためのライブラリ
+chrono = { version = "0.4", features = ["serde"] }
